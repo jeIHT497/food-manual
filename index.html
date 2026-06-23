@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>食用手册 - 首页</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ====== 顶部导航栏 ====== -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <div class="header-logo">🍳</div>
+        <span class="header-title">食用手册</span>
+      </div>
+      <nav class="header-nav">
+        <a href="index.html" class="nav-link active">
+          <span class="nav-icon">🏠</span><span class="nav-text">首页</span>
+        </a>
+        <a href="recipes.html" class="nav-link">
+          <span class="nav-icon">📖</span><span class="nav-text">菜谱</span>
+        </a>
+        <a href="lowcal.html" class="nav-link">
+          <span class="nav-icon">🥗</span><span class="nav-text">低卡专区</span>
+        </a>
+        <a href="profile.html" class="nav-link">
+          <span class="nav-icon">👤</span><span class="nav-text">我的</span>
+        </a>
+      </nav>
+      <div class="header-actions">
+        <button class="header-btn" onclick="showToast('🔔 暂无新通知')" title="通知">🔔</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====== 主内容区 ====== -->
+  <main class="main-content">
+
+    <section class="page-hero">
+      <span class="hero-emoji">👨‍🍳</span>
+      <h1>好的，今天我们来做菜！</h1>
+      <p class="subtitle">先选一下食材 👇</p>
+    </section>
+
+    <div class="home-layout">
+
+      <div class="home-left">
+
+        <!-- 菜菜们 -->
+        <section>
+          <h2 class="section-title">
+            <span class="dot"></span>菜菜们 🥬
+          </h2>
+          <div class="chip-group" id="vegetableGroup">
+            <div class="chip" data-value="白菜" data-emoji="🥬">🥬 白菜</div>
+            <div class="chip" data-value="番茄" data-emoji="🍅">🍅 番茄</div>
+            <div class="chip" data-value="土豆" data-emoji="🥔">🥔 土豆</div>
+            <div class="chip" data-value="青椒" data-emoji="🫑">🫑 青椒</div>
+            <div class="chip" data-value="茄子" data-emoji="🍆">🍆 茄子</div>
+            <div class="chip" data-value="西兰花" data-emoji="🥦">🥦 西兰花</div>
+            <div class="chip" data-value="胡萝卜" data-emoji="🥕">🥕 胡萝卜</div>
+            <div class="chip" data-value="菠菜" data-emoji="🥬">🥬 菠菜</div>
+            <div class="chip" data-value="黄瓜" data-emoji="🥒">🥒 黄瓜</div>
+            <div class="chip" data-value="玉米" data-emoji="🌽">🌽 玉米</div>
+          </div>
+        </section>
+
+        <!-- 肉肉们 -->
+        <section>
+          <h2 class="section-title">
+            <span class="dot"></span>肉肉们 🥩
+          </h2>
+          <div class="chip-group" id="meatGroup">
+            <div class="chip" data-value="鸡肉" data-emoji="🍗">🍗 鸡肉</div>
+            <div class="chip" data-value="猪肉" data-emoji="🥓">🥓 猪肉</div>
+            <div class="chip" data-value="牛肉" data-emoji="🥩">🥩 牛肉</div>
+            <div class="chip" data-value="虾仁" data-emoji="🍤">🍤 虾仁</div>
+            <div class="chip" data-value="鸡蛋" data-emoji="🥚">🥚 鸡蛋</div>
+            <div class="chip" data-value="鱼肉" data-emoji="🐟">🐟 鱼肉</div>
+            <div class="chip" data-value="豆腐" data-emoji="🫘">🫘 豆腐</div>
+            <div class="chip" data-value="羊肉" data-emoji="🍖">🍖 羊肉</div>
+          </div>
+        </section>
+
+        <!-- 主食 -->
+        <section>
+          <h2 class="section-title">
+            <span class="dot"></span>主食也要一起下锅吗？<span class="optional">（可不选）</span>
+          </h2>
+          <div class="chip-group" id="stapleGroup">
+            <div class="chip" data-value="米饭" data-emoji="🍚">🍚 米饭</div>
+            <div class="chip" data-value="面条" data-emoji="🍜">🍜 面条</div>
+            <div class="chip" data-value="馒头" data-emoji="🥖">🥖 馒头</div>
+            <div class="chip" data-value="红薯" data-emoji="🍠">🍠 红薯</div>
+            <div class="chip" data-value="全麦面包" data-emoji="🍞">🍞 全麦面包</div>
+          </div>
+        </section>
+
+        <!-- 厨具 -->
+        <section>
+          <h2 class="section-title">
+            <span class="dot"></span>再选一下厨具 🍳
+          </h2>
+          <div class="chip-group" id="toolGroup">
+            <div class="chip" data-value="炒锅" data-emoji="🍳">🍳 炒锅</div>
+            <div class="chip" data-value="蒸锅" data-emoji="🥟">🥟 蒸锅</div>
+            <div class="chip" data-value="空气炸锅" data-emoji="♨️">♨️ 空气炸锅</div>
+            <div class="chip" data-value="电饭煲" data-emoji="🍚">🍚 电饭煲</div>
+            <div class="chip" data-value="烤箱" data-emoji="🔥">🔥 烤箱</div>
+          </div>
+        </section>
+
+        <!-- 难度选择 -->
+        <section>
+          <h2 class="section-title">
+            <span class="dot"></span>选择难度 ⚡
+          </h2>
+          <div class="difficulty-group" id="difficultyGroup">
+            <div class="difficulty-card" data-value="创造模式" data-diff="easy">
+              <span class="diff-emoji">✨</span>
+              <div class="diff-name">创造模式</div>
+              <div class="diff-desc">轻松上手 · 零失败</div>
+            </div>
+            <div class="difficulty-card" data-value="困难模式" data-diff="hard">
+              <span class="diff-emoji">🔥</span>
+              <div class="diff-name">困难模式</div>
+              <div class="diff-desc">有点挑战 · 需技巧</div>
+            </div>
+            <div class="difficulty-card" data-value="地狱模式" data-diff="hell">
+              <span class="diff-emoji">💀</span>
+              <div class="diff-name">地狱模式</div>
+              <div class="diff-desc">极限操作 · 大佬级</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 生成按钮 -->
+        <div class="generate-section">
+          <button class="btn-generate" id="btnGenerate" onclick="generateRecipe()">
+            <span class="sparkle">🪄</span> 一键生成菜谱
+          </button>
+        </div>
+
+      </div>
+
+      <!-- 右侧：结果展示区 -->
+      <div class="home-right" id="resultArea">
+        <div class="result-placeholder">
+          <span class="placeholder-emoji">🍽️</span>
+          <p>选好食材和难度<br>点击生成按钮查看菜谱～</p>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

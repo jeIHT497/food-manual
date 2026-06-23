@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>食用手册 - 低卡专区</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ====== 顶部导航栏 ====== -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <div class="header-logo">🍳</div>
+        <span class="header-title">食用手册</span>
+      </div>
+      <nav class="header-nav">
+        <a href="index.html" class="nav-link">
+          <span class="nav-icon">🏠</span><span class="nav-text">首页</span>
+        </a>
+        <a href="recipes.html" class="nav-link">
+          <span class="nav-icon">📖</span><span class="nav-text">菜谱</span>
+        </a>
+        <a href="lowcal.html" class="nav-link active">
+          <span class="nav-icon">🥗</span><span class="nav-text">低卡专区</span>
+        </a>
+        <a href="profile.html" class="nav-link">
+          <span class="nav-icon">👤</span><span class="nav-text">我的</span>
+        </a>
+      </nav>
+      <div class="header-actions">
+        <button class="header-btn" onclick="showToast('📊 本周已减 0.5kg，加油！')" title="进度">📊</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <section class="page-hero">
+      <span class="hero-emoji">🥗</span>
+      <h1>低卡专区</h1>
+      <p class="subtitle">好吃不胖，轻盈一整天 ✨</p>
+    </section>
+
+    <div class="lowcal-hero-banner">
+      <span class="banner-emoji">🌟</span>
+      <div class="banner-text">
+        <h2>今日低卡推荐</h2>
+        <p>每道菜品均低于 250 千卡，放心吃不怕胖！</p>
+      </div>
+    </div>
+
+    <div class="lowcal-stats">
+      <div class="lowcal-stat-card">
+        <div class="stat-num">50</div>
+        <div class="stat-label">低卡菜谱</div>
+      </div>
+      <div class="lowcal-stat-card">
+        <div class="stat-num">&lt;250</div>
+        <div class="stat-label">最高卡路里 (千卡)</div>
+      </div>
+      <div class="lowcal-stat-card">
+        <div class="stat-num">35</div>
+        <div class="stat-label">最低卡路里 (千卡)</div>
+      </div>
+      <div class="lowcal-stat-card">
+        <div class="stat-num">3-40</div>
+        <div class="stat-label">烹饪时间 (分钟)</div>
+      </div>
+    </div>
+
+    <div class="filter-bar" id="lowcalFilter">
+      <span class="filter-chip active" data-filter="all" onclick="setLowcalFilter('all', this)">全部</span>
+      <span class="filter-chip" data-filter="早餐" onclick="setLowcalFilter('早餐', this)">🌅 早餐</span>
+      <span class="filter-chip" data-filter="午餐" onclick="setLowcalFilter('午餐', this)">☀️ 午餐</span>
+      <span class="filter-chip" data-filter="晚餐" onclick="setLowcalFilter('晚餐', this)">🌙 晚餐</span>
+      <span class="filter-chip" data-filter="零食" onclick="setLowcalFilter('零食', this)">🍪 小食</span>
+    </div>
+
+    <div class="recipe-grid" id="lowcalList">
+      <!-- 动态生成 -->
+    </div>
+
+    <div class="empty-state" id="emptyState" style="display:none;">
+      <span class="empty-emoji">🥬</span>
+      <p class="empty-text">暂无此类低卡菜谱</p>
+      <p class="empty-sub">我们的营养师正在研发中～</p>
+    </div>
+
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

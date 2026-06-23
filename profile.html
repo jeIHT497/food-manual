@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>食用手册 - 我的</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ====== 顶部导航栏 ====== -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <div class="header-logo">🍳</div>
+        <span class="header-title">食用手册</span>
+      </div>
+      <nav class="header-nav">
+        <a href="index.html" class="nav-link">
+          <span class="nav-icon">🏠</span><span class="nav-text">首页</span>
+        </a>
+        <a href="recipes.html" class="nav-link">
+          <span class="nav-icon">📖</span><span class="nav-text">菜谱</span>
+        </a>
+        <a href="lowcal.html" class="nav-link">
+          <span class="nav-icon">🥗</span><span class="nav-text">低卡专区</span>
+        </a>
+        <a href="profile.html" class="nav-link active">
+          <span class="nav-icon">👤</span><span class="nav-text">我的</span>
+        </a>
+      </nav>
+      <div class="header-actions">
+        <div class="settings-wrapper">
+          <button class="header-btn" onclick="toggleSettingsDropdown(event)" title="设置">⚙️</button>
+          <div class="settings-dropdown" id="settingsDropdown" style="display:none;">
+            <div class="dropdown-item" onclick="showToast('👤 用户个人设置（开发中）')"><span class="dd-icon">👤</span> 用户个人设置</div>
+            <div class="dropdown-item" onclick="showToast('🔒 账号安全设置（开发中）')"><span class="dd-icon">🔒</span> 账号安全设置</div>
+            <div class="dropdown-item" onclick="showToast('🔔 消息通知设置（开发中）')"><span class="dd-icon">🔔</span> 消息通知设置</div>
+            <div class="dropdown-item" onclick="showToast('👁️ 浏览偏好设置（开发中）')"><span class="dd-icon">👁️</span> 浏览偏好设置</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====== 主内容区 ====== -->
+  <main class="main-content">
+
+    <div class="profile-layout">
+
+      <!-- 左侧：个人信息 -->
+      <aside class="profile-sidebar">
+        <!-- 已登录状态 -->
+        <div id="loggedInView" style="display:none;">
+          <div class="profile-avatar" id="profileAvatar">🐱</div>
+          <div class="profile-name" id="profileName">美食探索者</div>
+          <div class="profile-id" id="profileId">ID: foodie_2024</div>
+          <button class="btn-logout" onclick="handleLogout()">退出登录</button>
+        </div>
+
+        <!-- 未登录状态 -->
+        <div id="loggedOutView" class="profile-login-area">
+          <div class="profile-avatar" style="opacity:0.5;">🔒</div>
+          <p style="font-size:0.9rem;color:var(--text-muted);margin:8px 0;">登录后同步数据</p>
+          <button class="btn-login" onclick="showLoginModal()">🔑 登录 / 注册</button>
+        </div>
+
+        <div class="profile-stats">
+          <div class="stat">
+            <div class="num" id="cookedCount">0</div>
+            <div class="label">已做菜品</div>
+          </div>
+          <div class="stat">
+            <div class="num" id="favCount">0</div>
+            <div class="label">收藏菜谱</div>
+          </div>
+          <div class="stat">
+            <div class="num" id="dayCount">0</div>
+            <div class="label">连续打卡</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 右侧：功能菜单 + 内容区 -->
+      <div class="profile-main">
+        <h2 class="section-title" style="margin-top:0;">
+          <span class="dot"></span>功能菜单
+        </h2>
+        <div class="menu-grid">
+          <div class="menu-item" onclick="showHistoryModal()">
+            <div class="menu-icon green">📋</div>
+            <div class="menu-text">
+              <div class="menu-title">生成历史</div>
+              <div class="menu-sub">查看你生成的菜谱记录</div>
+            </div>
+          </div>
+
+          <div class="menu-item" onclick="showFavoritesModal()">
+            <div class="menu-icon orange">❤️</div>
+            <div class="menu-text">
+              <div class="menu-title">我的收藏</div>
+              <div class="menu-sub">收藏的菜谱都在这里</div>
+            </div>
+          </div>
+
+          <div class="menu-item" onclick="showNotesModal()">
+            <div class="menu-icon blue">📝</div>
+            <div class="menu-text">
+              <div class="menu-title">烹饪笔记</div>
+              <div class="menu-sub">记录你的烹饪心得</div>
+            </div>
+          </div>
+
+          <div class="menu-item" onclick="showMealPlanModal()">
+            <div class="menu-icon purple">📅</div>
+            <div class="menu-text">
+              <div class="menu-title">饮食计划</div>
+              <div class="menu-sub">定制你的每周菜单</div>
+            </div>
+          </div>
+
+          <div class="menu-item" onclick="showShoppingListModal()">
+            <div class="menu-icon red">🛒</div>
+            <div class="menu-text">
+              <div class="menu-title">购物清单</div>
+              <div class="menu-sub">根据菜谱自动生成</div>
+            </div>
+          </div>
+
+          <div class="menu-item" onclick="showAchievementsModal()">
+            <div class="menu-icon green">⭐</div>
+            <div class="menu-text">
+              <div class="menu-title">成就徽章</div>
+              <div class="menu-sub">解锁你的烹饪成就</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-footer">
+          食用手册 v1.0 · 用美食点亮生活 🍳
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>食用手册 - 菜谱</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ====== 顶部导航栏 ====== -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <div class="header-logo">🍳</div>
+        <span class="header-title">食用手册</span>
+      </div>
+      <nav class="header-nav">
+        <a href="index.html" class="nav-link">
+          <span class="nav-icon">🏠</span><span class="nav-text">首页</span>
+        </a>
+        <a href="recipes.html" class="nav-link active">
+          <span class="nav-icon">📖</span><span class="nav-text">菜谱</span>
+        </a>
+        <a href="lowcal.html" class="nav-link">
+          <span class="nav-icon">🥗</span><span class="nav-text">低卡专区</span>
+        </a>
+        <a href="profile.html" class="nav-link">
+          <span class="nav-icon">👤</span><span class="nav-text">我的</span>
+        </a>
+      </nav>
+      <div class="header-actions">
+        <div class="header-search-wrap">
+          <span class="header-search-icon">🔍</span>
+          <input type="text" class="header-search-input" placeholder="搜索菜谱…" id="headerSearch" oninput="headerSearchRecipes()">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====== 主内容区 ====== -->
+  <main class="main-content">
+
+    <section class="page-hero">
+      <span class="hero-emoji">📖</span>
+      <h1>菜谱大全</h1>
+      <p class="subtitle">探索美味，从这里开始</p>
+    </section>
+
+    <!-- 流行搜索 -->
+    <section class="popular-section" id="popularSection">
+      <div class="popular-label">🔥 流行搜索</div>
+      <div class="popular-tags" id="popularTags">
+        <!-- 动态生成 -->
+      </div>
+    </section>
+
+    <!-- 筛选栏 -->
+    <div class="filter-bar" id="filterBar">
+      <span class="filter-chip active" data-filter="all" onclick="setFilter('all', this)">全部</span>
+      <span class="filter-chip" data-filter="早餐" onclick="setFilter('早餐', this)">🌅 早餐</span>
+      <span class="filter-chip" data-filter="正餐热菜" onclick="setFilter('正餐热菜', this)">🍳 正餐热菜</span>
+      <span class="filter-chip" data-filter="凉菜卤味" onclick="setFilter('凉菜卤味', this)">🥢 凉菜卤味</span>
+      <span class="filter-chip" data-filter="汤粥羹品" onclick="setFilter('汤粥羹品', this)">🍲 汤粥羹品</span>
+      <span class="filter-chip" data-filter="特色小吃" onclick="setFilter('特色小吃', this)">🥟 特色小吃</span>
+    </div>
+
+    <!-- 菜谱网格 -->
+    <div class="recipe-grid" id="recipeList">
+      <!-- 动态生成 -->
+    </div>
+
+    <!-- 空状态 -->
+    <div class="empty-state" id="emptyState" style="display:none;">
+      <span class="empty-emoji">🍽️</span>
+      <p class="empty-text">没有找到相关菜谱</p>
+      <p class="empty-sub">试试换个分类吧～</p>
+    </div>
+
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
